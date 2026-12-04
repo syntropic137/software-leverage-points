@@ -3,7 +3,7 @@ title: "Subminute CI"
 author: "Moab engineering (author not named on the page)"
 publisher: "Moab"
 source_url: "https://engineering.moab.com/posts/subminute-ci/"
-published: "not stated (dashboards cover 2026-08-29 to 2026-11-26)"
+published: "2026-11-27"
 accessed: "2026-12-03"
 content_type: "attributed-summary"
 ---
@@ -36,8 +36,9 @@ of work at once. It used LLMs to search for optimization opportunities.
 
 **Correctness boundary.** Every unit test runs on every PR. The team judged
 predicting affected tests not worth the risk to customers' financial data.
-The speedups below come from doing the same work faster, not from doing less
-validation.
+Unit-test execution is unchanged; the speedups below come from doing it faster.
+Some non-unit checks are conditional (migration steps, diff-only Semgrep, listed
+under Elimination); those rely on the path-filter and gate rules in principle 3.
 
 **Parallelism**
 
@@ -69,7 +70,8 @@ validation.
 - Lazy imports; defer Pydantic model compilation and Flask route building to
   first use; skip garbage collection where possible, including during the
   initial import.
-- Disable telemetry and pytest plugins during test runs.
+- Disable telemetry and pytest plugins during test runs (keep any plugin that
+  collection, isolation, or coverage enforcement depends on).
 - Skip unaffected actions (migration steps without schema changes, Semgrep on
   the diff only). Note this skips checks, not unit tests.
 - Faster tools: uv, ruff, ty, bun, oxlint, oxfmt; native forking instead of
