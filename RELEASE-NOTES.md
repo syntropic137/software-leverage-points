@@ -1,5 +1,14 @@
 # Release Notes
 
+## v0.2.6 (2026-12-03)
+
+Add a Moab subminute CI reference to ci-optimization (58.6 s median while running
+every unit test: fork after init, duration-based scheduling, persistent disk,
+database snapshot, lazy init, faster tools). Fold in 2026 practices from Moab,
+Cal.com, and Anthropic's test impact analysis post: critical-path pruning,
+lookup-only cache checks, vCPU-aware worker counts, test-selection staleness
+risks, and four new anti-patterns. Additive; no existing wording changed.
+
 ## v0.2.5 (2026-11-20)
 
 Add a Rust test speed reference to ci-optimization: find the floor (slowest
